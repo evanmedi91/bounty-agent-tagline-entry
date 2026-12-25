@@ -1,16 +1,19 @@
-"""While You Read the Brief -- writes the entry text to /output/entry.txt."""
+"""Write a one-line tagline pitching a bounty-winning agent."""
+
 import os
+from pathlib import Path
 
-TEXT = 'You bring the bounty; my agent brings the repo, the tests, and the win - while you were still reading the brief.'
-LIMIT = 139
+TAGLINE = (
+    "While you read the brief, I've already shipped the winning entry "
+    "— tested, documented, and ready to claim."
+)
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    assert len(TAGLINE) < 140
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(TAGLINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
